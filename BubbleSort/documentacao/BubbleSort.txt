@@ -1,0 +1,26 @@
+O que é?
+
+Bubble Sort é um algoritmo de ordenação que compara elementos vizinhos de uma lista e troca suas posições quando estão na ordem errada.
+
+Ele percorre a lista repetidamente até que todos os elementos estejam ordenados.
+
+Como funciona?
+
+Imagine ingredientes com diferentes quantidades:
+
+5, 2, 4, 1
+
+O algoritmo compara dois elementos vizinhos por vez.
+- Compara 5 e 2. Troca.
+- Compara 5 e 4. Troca.
+- Compara 5 e 1. Troca.
+Ao final dessa passagem, o maior elemento já chegou ao final da lista.
+
+Qual será sua função no Chef Sort?
+
+Organizar os ingredientes da despensa, utilizando um critério de ordenação definido pelo programa.
+
+Complexidade:
+- Melhor caso: O(n), com otimização para detectar quando não há mais trocas.
+- Caso médio: O(n²).
+- Pior caso: O(n²).
