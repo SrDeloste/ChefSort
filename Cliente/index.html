@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!--Largura da Página deve acompanhar a largura da tela-->
+  <meta name="theme-color" content="#171914">
+  <title>ChefSort — Desafio Mestre</title>
+  <link rel="stylesheet" href="./styles.css"><!--Linkando os arquivos-->
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="hat" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 1-8 5.2 5.2 0 0 1 10 0 4 4 0 0 1 1 8v5H6zM6 16h12M9 12v4m6-4v4"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="inbox" viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6H4v-6zm0 0h5l1 2h4l1-2h5"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M8 4v16m-4-4 4 4 4-4m2-10h6m-6 5h4m-4 5h2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="shell bar">
+      <div class="brand"><span class="brand-icon"><svg><use href="#hat"/></svg></span>Chef<span>Sort</span></div>
+      <span class="course">LABORATÓRIO DE ALGORITMOS</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>03</span> TEMA 01 <b> / </b> NÍVEL MESTRE</p>
+        <h1 id="title">O atendimento<br>das <em>comandas.</em></h1>
+        <p>As comandas chegaram fora de ordem. Organize a fila pelo número de cada pedido usando a ordenação por inserção recursiva.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 340 232" fill="none">
+          <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" stroke="#373b26" stroke-width="1"/></pattern></defs>
+          <path fill="url(#grid)" d="M0 0h340v232H0z"/>
+          <circle cx="176" cy="112" r="84" stroke="#585d36" stroke-dasharray="3 6"/>
+          <circle cx="176" cy="112" r="102" stroke="#353921"/>
+          <path d="M40 80h18m-9-9v18m251 61h18m-9-9v18M262 38h12m-6-6v12M83 177h12m-6-6v12" stroke="#c6ed67" stroke-width="1.5"/>
+          <g transform="rotate(-17 156 112)">
+            <path d="M103 47h102v140l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-11-7-11 7z" fill="#282d1c" stroke="#828c54" stroke-width="2"/>
+            <path d="M118 75h68m-68 15h52m-52 15h63" stroke="#626b42" stroke-width="2"/>
+          </g>
+          <g transform="rotate(13 195 114)">
+            <path d="M148 43h101v139l-10-7-10 7-10-7-10 7-10-7-10 7-10-7-10 7-10-7-11 7z" fill="#c6ed67" stroke="#151810" stroke-width="2"/>
+            <path d="M161 100h75m-75 13h59m-59 13h75m-75 17h75" stroke="#526326" stroke-width="2"/>
+            <text x="160" y="84" fill="#1b2211" font-size="27" font-family="monospace" font-weight="bold">#08</text>
+            <path d="M217 152v10m4-10v10m3-10v10m5-10v10m3-10v10m5-10v10" stroke="#1b2211" stroke-width="2"/>
+          </g>
+          <path d="M45 128h35m-9-8 9 8-9 8" stroke="#c6ed67" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+    <section class="simulator" aria-labelledby="simulator-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 / SIMULAÇÃO INTERATIVA</p>
+          <h2 id="simulator-title">Fila de atendimento</h2>
+        </div>
+        <button id="reset" class="button secondary" type="button"><svg><use href="#reset"/></svg> Reiniciar</button>
+      </div>
+      <div class="columns">
+        <article class="panel">
+          <header class="panel-head">
+            <span class="tile"><svg><use href="#inbox"/></svg></span>
+            <div><h3>Comandas recebidas</h3><p>Ordem de chegada</p></div>
+            <span class="badge">ANTES</span>
+          </header>
+          <ol class="orders" id="incoming"></ol>
+        </article>
+        <article class="panel result">
+          <header class="panel-head">
+            <span class="tile green"><svg><use href="#sort"/></svg></span>
+            <div><h3>Fila da cozinha</h3><p>Prioridade de atendimento</p></div>
+            <span class="badge green">DEPOIS</span>
+          </header>
+          <div class="result-body">
+            <div class="empty" id="empty">
+              <span class="empty-icon"><svg><use href="#layers"/></svg></span>
+              <strong>A fila ainda está vazia</strong>
+              <p>Ordene as comandas para ver<br>quem será atendido primeiro.</p>
+            </div>
+            <ol class="orders" id="outgoing" hidden></ol>
+          </div>
+        </article>
+      </div>
+      <div class="controls">
+        <p id="status" role="status"><span class="dot"></span>5 comandas aguardando ordenação</p>
+        <div class="actions">
+          <button id="step" class="button secondary" type="button"><svg><use href="#arrow"/></svg><span>Passo a passo</span></button>
+          <button id="run" class="button primary" type="button"><svg><use href="#play"/></svg> Ordenar comandas</button>
+        </div>
+      </div>
+    </section>
+    <details class="algorithm">
+      <summary><span class="tile"><svg><use href="#code"/></svg></span><span><strong>Como funciona o algoritmo?</strong><span>Insertion Sort Recursivo</span></span><span class="expand" aria-hidden="true"></span></summary>
+      <div class="explanation">
+        <p>Uma fila com uma única comanda já está ordenada: esse é o caso base. Para uma fila maior, o algoritmo primeiro ordena as <code>n − 1</code> primeiras comandas. Ao retornar, desloca as comandas de número maior para a direita e insere a última na posição correta.</p>
+        <p>No modo passo a passo, o destaque indica a comanda inserida. Comandas fora do trecho já processado ainda não foram ordenadas.</p>
+      </div>
+    </details>
+    <footer><span>ChefSort</span><span>ANÁLISE DE ALGORITMOS · TEMA 01</span></footer>
+  </main>
+</body>
+</html>

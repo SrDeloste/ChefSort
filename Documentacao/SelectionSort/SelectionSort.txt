@@ -1,0 +1,23 @@
+O que é?
+
+Selection Sort é um algoritmo de ordenação que procura o menor elemento de uma lista e coloca esse elemento na primeira posição disponível.
+
+Depois repete o processo para as posições seguintes.
+
+Como funciona?
+
+Imagine esta lista:
+
+5, 2, 4, 1
+1. Procura o menor elemento: 1.
+2. Coloca o 1 na primeira posição.
+3. Procura o menor entre os elementos restantes.
+4. Continua até ordenar toda a lista.
+Qual será sua função no Chef Sort?
+
+Pode ser utilizado para organizar os pratos de acordo com algum critério, como quantidade de ingredientes ou complexidade de preparo.
+
+Complexidade:
+- Melhor caso: O(n²).
+- Caso médio: O(n²).
+- Pior caso: O(n²).
